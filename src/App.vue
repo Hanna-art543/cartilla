@@ -151,6 +151,7 @@ const obtenerMenu = async () => {
   try {
     const urlParams = new URLSearchParams(window.location.search);
     let nombreNegocio = urlParams.get('negocio') || 'CookMaster Central';
+    nombreNegocio = decodeURIComponent(nombreNegocio);
 
     const respuesta = await fetch('https://cookmaster-1.onrender.com/api/businesses/');
     if (!respuesta.ok) throw new Error('Error conectando a la API');
